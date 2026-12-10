@@ -64,6 +64,26 @@ cat("  Input file:", INPUT_FILE, "\n")
 raw <- read_excel(file.path("data", INPUT_FILE), sheet = "dataAll")
 cat("  Raw dimensions:", nrow(raw), "rows x", ncol(raw), "cols\n\n")
 
+# Transpiration must equal the scale readings (owner, 10 Dec 2026): where the entered weight loss differs from
+# Initial_w - Final_w by more than 0.01 g, use the weights and recompute the derived columns. Found in
+# data_all_9_10_2026.xlsx: Day 1, Rep 5, PI398198 treatment 5 (7.00 g entered, 19.14 g by weight) and
+# PI471938 treatment 6 (19.14 g entered, 27.13 g by weight), apparently a row shift during entry.
+w_loss <- raw$Initial_w - raw$Final_w
+fix_w <- !is.na(w_loss) & !is.na(raw$Transpiration_g) & abs(w_loss - raw$Transpiration_g) > 0.01
+if (any(fix_w)) {
+  cat("\n--- Transpiration corrected from the scale weights ---\n")
+  print(data.frame(raw[fix_w, c("RepNo", "day", "Genotype", "Treatment")], entered_g = raw$Transpiration_g[fix_w],
+                   by_weight_g = round(w_loss[fix_w], 2)))
+  plant_key <- paste(raw$RepNo, raw$day, raw$Module, raw$Scale, raw$Genotype)
+  raw$Transpiration_g[fix_w]  <- round(w_loss[fix_w], 2)
+  raw$Transpiration_mg[fix_w] <- raw$Transpiration_g[fix_w] * 1000
+  raw$TR_mg_sqm_seg[fix_w]    <- raw$Transpiration_mg[fix_w] / (raw$LeafArea_squarem[fix_w] * raw$treatment_time_seg[fix_w])
+  for (k in unique(plant_key[fix_w])) {                     # relative transpiration = share of the plant's daily maximum
+    i <- plant_key == k
+    raw$RelativeTransp[i] <- raw$Transpiration_g[i] / max(raw$Transpiration_g[i], na.rm = TRUE)
+  }
+}
+
 
 # --------------------------------------------------------------------------- #
 # 2. RENAME / RECODE

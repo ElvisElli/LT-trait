@@ -5,8 +5,8 @@ TR,AG43XF2,Lin. plateau,28,1,43.51076887617849,Wilting checks,1 kPa
 TR,AG43XF2,Lin. plateau,28,3,59.779434888119646,Wilting checks,3 kPa
 TR,PI377574,Lin. plateau,23,1,36.644592397724374,Nonplastic / low WUE,1 kPa
 TR,PI377574,Lin. plateau,23,3,70.18613610625626,Nonplastic / low WUE,3 kPa
-TR,PI398198,Linear,23,1,34.34955918390176,Nonplastic / low WUE,1 kPa
-TR,PI398198,Linear,23,3,48.8122632423338,Nonplastic / low WUE,3 kPa
+TR,PI398198,Linear,23,1,32.95201823467171,Nonplastic / low WUE,1 kPa
+TR,PI398198,Linear,23,3,52.000452173439655,Nonplastic / low WUE,3 kPa
 TR,PI398272,Linear,11,1,35.02738794431402,Nonplastic / low WUE,1 kPa
 TR,PI398272,Linear,11,3,43.79472072683666,Nonplastic / low WUE,3 kPa
 TR,PI398492,Lin. plateau,28,1,36.876918417722614,Plastic / high WUE,1 kPa
@@ -21,8 +21,8 @@ TR,PI424231,Lin. plateau,22,1,36.6577519786172,Plastic / high WUE,1 kPa
 TR,PI424231,Lin. plateau,22,3,55.304167566034565,Plastic / high WUE,3 kPa
 TR,PI442012A,Linear,11,1,46.387021440727544,Plastic / high WUE,1 kPa
 TR,PI442012A,Linear,11,3,72.62019181535561,Plastic / high WUE,3 kPa
-TR,PI471938,Lin. plateau,28,1,39.08872917150214,Wilting checks,1 kPa
-TR,PI471938,Lin. plateau,28,3,67.55416139490248,Wilting checks,3 kPa
+TR,PI471938,Lin. plateau,28,1,40.4091942843867,Wilting checks,1 kPa
+TR,PI471938,Lin. plateau,28,3,71.22222171710666,Wilting checks,3 kPa
 TR,PI603171,Linear,28,1,48.76268971538055,Nonplastic / low WUE,1 kPa
 TR,PI603171,Linear,28,3,69.34418622084617,Nonplastic / low WUE,3 kPa
 TR,PI603418D,Bilinear,28,1,42.275965009679965,Plastic / high WUE,1 kPa
